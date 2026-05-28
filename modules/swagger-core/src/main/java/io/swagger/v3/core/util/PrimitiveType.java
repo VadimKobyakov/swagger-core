@@ -91,6 +91,16 @@ public enum PrimitiveType {
             return new JsonSchema().typesItem("string").format("uri");
         }
     },
+    URI_REFERENCE(java.net.URI.class, "uri-reference") {
+        @Override
+        public Schema createProperty() {
+            return new StringSchema().format("uri-reference");
+        }
+        @Override
+        public Schema createProperty31() {
+            return new JsonSchema().typesItem("string").format("uri-reference");
+        }
+    },
     URL(java.net.URL.class, "url") {
         @Override
         public Schema createProperty() {
@@ -344,6 +354,8 @@ public enum PrimitiveType {
         final Map<Class<?>, Collection<PrimitiveType>> multiKeyClasses = new HashMap<>();
         addMultiKeys(multiKeyClasses, BYTE, byte[].class);
         addMultiKeys(multiKeyClasses, BINARY, byte[].class);
+        addMultiKeys(multiKeyClasses, URI, java.net.URI.class);
+        addMultiKeys(multiKeyClasses, URI_REFERENCE, java.net.URI.class);
         MULTI_KEY_CLASSES = Collections.unmodifiableMap(multiKeyClasses);
 
         final Map<Class<?>, PrimitiveType> baseClasses = new HashMap<>();

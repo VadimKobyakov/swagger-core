@@ -78,6 +78,7 @@ public class AnnotationsUtilsTest {
                 {"byteType", ImmutableMap.of("type", "string", "format", "byte")},
                 {"binaryType", ImmutableMap.of("type", "string", "format", "binary")},
                 {"emailType", ImmutableMap.of("type", "string", "format", "email")},
+                {"uriReferenceType", ImmutableMap.of("type", "string", "format", "uri-reference")},
                 {"dummyType", ImmutableMap.of("$ref", "#/components/schemas/DummyClass")}
         };
     }
@@ -104,6 +105,10 @@ public class AnnotationsUtilsTest {
 
     @ApiResponse(content = @Content(schema = @io.swagger.v3.oas.annotations.media.Schema(implementation = String.class, format = "email")))
     private void emailType() {
+    }
+
+    @ApiResponse(content = @Content(schema = @io.swagger.v3.oas.annotations.media.Schema(implementation = String.class, format = "uri-reference")))
+    private void uriReferenceType() {
     }
 
     @ApiResponse(content = @Content(schema = @io.swagger.v3.oas.annotations.media.Schema(implementation = DummyClass.class)))
